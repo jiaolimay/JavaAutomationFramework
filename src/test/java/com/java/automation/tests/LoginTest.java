@@ -1,11 +1,12 @@
 package com.java.automation.tests;
 
-import com.java.automatio.base.BaseTest;
+import com.java.automation.base.BaseTest;
+import org.openqa.selenium.WebElement;
+import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 import com.java.automation.pages.LoginPage;
 import com.java.automation.utils.ConfigReader;
-import org.testng.Assert;
 
 public class LoginTest extends BaseTest {
 
@@ -14,7 +15,7 @@ public class LoginTest extends BaseTest {
         return new Object[][] {
                 {"standard_user", "secret_sauce"},
                 {"locked_out_user", "secret_sauce"},
-                {"wrong_user", "wrong_password"}
+                {"problem_user", "secret_sauce"}
         };
     }
 
@@ -24,12 +25,14 @@ public class LoginTest extends BaseTest {
         driver.get(url);
         LoginPage loginPage = new LoginPage(driver);
         loginPage.login(user, pwd);
-
         System.out.println("testing: " + user);
-        try {
-            Thread.sleep(5000);
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
+        Thread.sleep(5000);
+
+        if (user.equals("standard_user")) {
+            Assert.assertTrue(driver.getCurrentUrl().contains("inventory.html2"));
+        } else if (user.equals("locked_out_user")) {
+            String error = loginPage.get_text(loginPage.getErrorMsg());
+            Assert.assertTrue(error.contains("this user has been locked out"));
         }
     }
 }

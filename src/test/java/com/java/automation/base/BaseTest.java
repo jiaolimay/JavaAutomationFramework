@@ -1,4 +1,4 @@
-package com.java.automatio.base;
+package com.java.automation.base;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -23,6 +23,9 @@ public class BaseTest {
         driver.manage().timeouts().implicitlyWait(java.time.Duration.ofSeconds(timeout));
     }
 
+    public WebDriver getDriver() {
+        return this.driver;
+    }
 
     @AfterMethod
     public void tearDown() {

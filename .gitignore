@@ -37,3 +37,8 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+# Allure raw data and generated reports
+allure-results/
+allure-report/
+target/allure-results/
